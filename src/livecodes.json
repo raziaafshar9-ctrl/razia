@@ -1,0 +1,32 @@
+{
+  "title": "DeepAI Code Snippet",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "script",
+  "markup": {
+    "language": "html",
+    "content": ""
+  },
+  "style": {
+    "language": "css",
+    "content": ""
+  },
+  "script": {
+    "language": "javascript",
+    "content": "const products = [\n    { id: 1, name: \"Product 1\", price: 10.99, image: \"https://via.placeholder.com/200\" },\n    { id: 2, name: \"Product 2\", price: 15.99, image: \"https://via.placeholder.com/200\" },\n    { id: 3, name: \"Product 3\", price: 8.99, image: \"https://via.placeholder.com/200\" },\n    { id: 4, name: \"Product 4\", price: 12.49, image: \"https://via.placeholder.com/200\" }\n];\n\nlet cart = [];\n\nconst productsContainer = document.getElementById('products');\nconst cartCountSpan = document.getElementById('cartCount');\nconst cartItemsUl = document.getElementById('cartItems');\nconst viewCartBtn = document.getElementById('viewCartBtn');\nconst cartModal = document.getElementById('cartModal');\nconst closeCartBtn = document.getElementById('closeCart');\n\nfunction displayProducts() {\n    products.forEach(product => {\n        const productDiv = document.createElement('div');\n        productDiv.className = 'product';\n\n        productDiv.innerHTML = `\n            <img src=\"${product.image}\" alt=\"${product.name}\">\n            <h3>${product.name}</h3>\n            <p>$${product.price.toFixed(2)}</p>\n            <button onclick=\"addToCart(${product.id})\">Add to Cart</button>\n        `;\n        productsContainer.appendChild(productDiv);\n    });\n}\n\nfunction addToCart(productId) {\n    const product = products.find(p => p.id === productId);\n    cart.push(product);\n    updateCartCount();\n}\n\nfunction updateCartCount() {\n    cartCountSpan.textContent = cart.length;\n}\n\nfunction showCart() {\n    cartItemsUl.innerHTML = '';\n    if (cart.length === 0) {\n        cartItemsUl.innerHTML = '<li>Your cart is empty</li>';\n    } else {\n        cart.forEach((item, index) => {\n            const li = document.createElement('li');\n            li.textContent = `${item.name} - $${item.price.toFixed(2)} `;\n            const removeBtn = document.createElement('button');\n            removeBtn.textContent = 'Remove';\n            removeBtn.onclick = () => {\n                removeFromCart(index);\n            };\n            li.appendChild(removeBtn);\n            cartItemsUl.appendChild(li);\n        });\n    }\n    cartModal.style.display = 'block';\n}\n\nfunction removeFromCart(index) {\n    cart.splice(index, 1);\n    updateCartCount();\n    showCart();\n}\n\ndocument.getElementById('viewCartBtn').addEventListener('click', showCart);\ncloseCartBtn.addEventListener('click', () => {\n    cartModal.style.display = 'none';\n});\n\n// Close modal when clicking outside of it\nwindow.onclick = function(event) {\n    if (event.target == cartModal) {\n        cartModal.style.display = 'none';\n    }\n};\n\n// Initialize the website\ndisplayProducts();"
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "46"
+}
